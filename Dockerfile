@@ -2,10 +2,10 @@
 # check=error=true
 
 # Latest version of yq: https://hub.docker.com/r/mikefarah/yq/tags
-FROM mikefarah/yq:4.54.3 AS yq
+FROM mikefarah/yq:4.55.1 AS yq
 
 # Latest version of Alpine image: https://hub.docker.com/_/alpine/tags
-FROM alpine:3.25.0 AS upctl
+FROM alpine:3.25.1 AS upctl
 
 # Latest version of upctl: https://github.com/UpCloudLtd/upcloud-cli/releases
 ARG UPCTL_VERSION=3.37.0
@@ -28,7 +28,7 @@ RUN case "${TARGETARCH}" in \
     && tar -xzf "${archive}" upctl \
     && install -m 0755 upctl /usr/local/bin/upctl
 
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 RUN apk add --no-cache --upgrade --no-progress \
         'ca-certificates>=20261020' \
